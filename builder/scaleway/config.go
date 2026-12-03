@@ -133,6 +133,15 @@ type Config struct {
 	// A list of private network IDs to attach to the instance during the build
 	PrivateNetworkIDs []string `mapstructure:"private_network_ids" required:"false"`
 
+	// Create the server without a public IP. Implies `use_private_ip`, so the
+	// machine running Packer must be able to reach the first private network
+	DisablePublicIP bool `mapstructure:"disable_public_ip" required:"false"`
+
+	// Connect the communicator to the server's IP on the first
+	// private network of `private_network_ids` instead of its public IP
+	// IPv4 is preferred over IPv6
+	UsePrivateIP bool `mapstructure:"use_private_ip" required:"false"`
+
 	// The ID of the SSH Key used to encrypt the admin password on Windows instances
 	AdminPasswordEncryptionSSHKeyID string `mapstructure:"admin_password_encryption_ssh_key_id" required:"false"`
 
@@ -353,6 +362,14 @@ func (c *Config) Prepare(raws ...any) ([]string, error) { //nolint:gocyclo
 
 			break
 		}
+	}
+
+	if c.DisablePublicIP {
+		c.UsePrivateIP = true
+	}
+
+	if c.UsePrivateIP && len(c.PrivateNetworkIDs) == 0 {
+		errs = packersdk.MultiErrorAppend(errs, errors.New("at least one private network must be defined when using use_private_ip or disable_public_ip"))
 	}
 
 	if errs != nil && len(errs.Errors) > 0 {
