@@ -9,7 +9,7 @@ require (
 	github.com/scaleway/scaleway-sdk-go v1.41.0
 	github.com/stretchr/testify v1.12.1
 	github.com/zclconf/go-cty v1.20.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 	gopkg.in/dnaeon/go-vcr.v4 v4.0.8
 )
 
