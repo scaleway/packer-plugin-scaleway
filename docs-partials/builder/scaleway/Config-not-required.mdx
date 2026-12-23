@@ -54,6 +54,9 @@
   private network of `private_network_ids` instead of its public IP
   IPv4 is preferred over IPv6
 
+- `security_group_id` (string) - The ID of the security group to attach to the temporary server.
+  Defaults to the project's default security group
+
 - `admin_password_encryption_ssh_key_id` (string) - The ID of the SSH Key used to encrypt the admin password on Windows instances
 
 - `api_token` (string) - Deprecated: use SecretKey instead

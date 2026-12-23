@@ -142,6 +142,10 @@ type Config struct {
 	// IPv4 is preferred over IPv6
 	UsePrivateIP bool `mapstructure:"use_private_ip" required:"false"`
 
+	// The ID of the security group to attach to the temporary server.
+	// Defaults to the project's default security group
+	SecurityGroupID string `mapstructure:"security_group_id" required:"false"`
+
 	// The ID of the SSH Key used to encrypt the admin password on Windows instances
 	AdminPasswordEncryptionSSHKeyID string `mapstructure:"admin_password_encryption_ssh_key_id" required:"false"`
 
