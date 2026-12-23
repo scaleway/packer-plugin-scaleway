@@ -73,6 +73,10 @@ func (s *stepCreateServer) Run(ctx context.Context, state multistep.StateBag) mu
 		createServerReq.AdminPasswordEncryptionSSHKeyID = &c.AdminPasswordEncryptionSSHKeyID
 	}
 
+	if c.SecurityGroupID != "" {
+		createServerReq.SecurityGroup = &c.SecurityGroupID
+	}
+
 	createServerResp, err := createServer(instanceAPI, createServerReq, scw.WithContext(ctx))
 	if err != nil {
 		return putErrorAndHalt(state, ui, fmt.Errorf("error creating server: %w", formatInstanceError(err)))

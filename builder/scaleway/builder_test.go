@@ -292,6 +292,27 @@ func TestBuilderPrepare_PrivateNetworkIDs(t *testing.T) {
 	}
 }
 
+func TestBuilderPrepare_SecurityGroupID(t *testing.T) {
+	var b scaleway.Builder
+
+	config := testConfig()
+	expected := "33333333-3333-3333-3333-333333333333"
+	config["security_group_id"] = expected
+
+	_, warnings, err := b.Prepare(config)
+	if len(warnings) > 0 {
+		t.Fatalf("bad: %#v", warnings)
+	}
+
+	if err != nil {
+		t.Fatalf("should not have error: %s", err)
+	}
+
+	if b.Config.SecurityGroupID != expected {
+		t.Fatalf("found %s, expected %s", b.Config.SecurityGroupID, expected)
+	}
+}
+
 func TestBuilderPrepare_PrivateNetworkIDsRejectsEmptyValues(t *testing.T) {
 	var b scaleway.Builder
 
